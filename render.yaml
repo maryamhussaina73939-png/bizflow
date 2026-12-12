@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: bizflow-api
+    runtime: docker
+    rootDir: server
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL        # Neon connection string (non-pooled), ends with ?sslmode=require
+        sync: false
+      - key: CLIENT_URL          # your Vercel URL, e.g. https://bizflow.vercel.app (no trailing slash)
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: AUTO_VERIFY         # instant sign-up until you add SMTP_* variables (then real emails are used)
+        value: "true"
